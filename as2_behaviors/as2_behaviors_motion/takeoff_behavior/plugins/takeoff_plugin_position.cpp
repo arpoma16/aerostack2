@@ -139,7 +139,9 @@ private:
   bool checkGoalCondition()
   {
     if (localization_flag_) {
-      if (fabs(goal_.takeoff_height - feedback_.actual_takeoff_height) <
+      // Both in the earth frame. The height asked is over the ground of the takeoff, which is not
+      // at z = 0 when the vehicle takes off from somewhere higher or lower than the origin.
+      if (fabs(takeoff_position_.z - feedback_.actual_takeoff_height) <
         params_.takeoff_threshold)
       {
         return true;
